@@ -108,7 +108,7 @@ Same process as step 7, but for the obstacle section's reference curves. Skip if
 
 The exported CSV uses rPerf-compatible headers: `weightKg`, `pressureAltitudeFt`, `temperatureC`, and distance columns. When the obstacle section is active, both ground roll and over-50 columns are included.
 
-**Save/Load Project**: Save your calibration and traced lines as JSON to resume later (re-load the same image after loading a project). The project file uses the same name as the loaded image.
+**Save/Load Project**: Save your calibration, traced lines and Compute & Export settings (chart type, distance type, temperature range, weights, wind samples) as JSON to resume later (re-load the same image after loading a project). The project file uses the same name as the loaded image.
 
 ---
 

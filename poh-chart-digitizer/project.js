@@ -1,7 +1,12 @@
 // ── Save / Load Project ──
 
+// The "Compute & Export" fields, saved with the project so a reload computes the same grid
+const COMPUTE_FIELDS = ['chart-type', 'dist-type', 'temp-from', 'temp-to', 'temp-step', 'weights', 'wind-samples'];
+
 function saveProject() {
-  const project = { rotation, calY, cal, lines, gridData, altConfigs, curveSections };
+  const computeSettings = {};
+  for (const id of COMPUTE_FIELDS) computeSettings[id] = document.getElementById(id).value;
+  const project = { rotation, calY, cal, lines, gridData, altConfigs, curveSections, computeSettings };
   const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
   const baseName = imgName ? imgName.replace(/\.[^.]+$/, '') : 'digitizer_project';
   const a = document.createElement('a');
@@ -98,6 +103,15 @@ function loadProject(e) {
         if (weightsInput) {
           const sorted = [...cal.right.xVals].sort((a, b) => a - b);
           weightsInput.value = sorted.join(',');
+        }
+      }
+
+      // Compute settings saved with the project win over the defaults and the weights above.
+      // A project saved before they existed keeps the page's current values.
+      if (p.computeSettings) {
+        for (const id of COMPUTE_FIELDS) {
+          const v = p.computeSettings[id];
+          if (v != null) document.getElementById(id).value = v;
         }
       }
 
