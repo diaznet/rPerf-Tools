@@ -164,8 +164,11 @@ function computeGrid() {
     setInfo(`Warning: weights [${outOfRange.join(', ')}] are outside calibrated range (${minCal}–${maxCal} kg). Results may be inaccurate.`);
   }
 
-  const tFrom = parseFloat(document.getElementById('temp-from').value) || -20;
-  const tTo = parseFloat(document.getElementById('temp-to').value) || 40;
+  // 0 °C is a valid limit: only an empty or unreadable field falls back to the default
+  // (`|| -20` turned a 0 °C limit into -20/+40 and sampled temperatures outside the chart)
+  const numOr = (id, dflt) => { const v = parseFloat(document.getElementById(id).value); return Number.isFinite(v) ? v : dflt; };
+  const tFrom = numOr('temp-from', -20);
+  const tTo = numOr('temp-to', 40);
   const tStep = parseFloat(document.getElementById('temp-step').value) || 5;
   if (tStep <= 0) { setInfo('Temperature step must be positive.'); return; }
   const temps = [];
