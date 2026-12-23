@@ -224,10 +224,14 @@ function computeGrid() {
   // %/kt over the wind samples the chart can be read at (null when none can). rPerf applies it as a
   // straight line, but the wind curves are not straight, so take the conservative sample: the
   // smallest headwind credit and the largest tailwind penalty (an average over-credits strong winds).
+  // A tailwind reading that is not longer than the no-wind distance is not a reading: near the
+  // chart's edge the wind curves end and the held end value gives the same height. Written as 0 it
+  // would be "not set" in rPerf, and blended with its neighbours it would shrink their penalty: skip it.
   const windFactor = (samples, baseDist, readAt, pick) => {
     const f = samples.map(kt => {
       const d = readAt(kt);
-      return d == null ? null : Math.abs(((d - baseDist) / baseDist) * 100 / Math.abs(kt));
+      if (d == null || (kt < 0 && d <= baseDist)) return null;
+      return Math.abs(((d - baseDist) / baseDist) * 100 / Math.abs(kt));
     }).filter(v => v != null);
     return f.length ? Math.round(pick(...f) * 100) / 100 : null;
   };
