@@ -134,9 +134,9 @@
     <div class="row"><label>Chart type:</label>
       <select id="chart-type"><option value="takeoff">Takeoff</option><option value="landing">Landing</option></select>
     </div>
-    <div class="row" id="dist-type-row"><label>Distance type:</label>
+    <div class="row" id="dist-type-row" style="flex-wrap: wrap;"><label>Distance type:</label>
       <select id="dist-type"><option value="groundroll">Ground Roll</option><option value="over50">Over 50ft/15m</option></select>
-      <span class="hint" id="dist-type-hint">Hidden when obstacle section is active (both computed automatically)</span>
+      <br><span class="hint" id="dist-type-hint" style="width: 100%;">Hidden when obstacle section is active (both computed automatically)</span>
     </div>
     <button onclick="computeGrid()">Compute Grid</button>
     <button class="secondary" onclick="exportCSV()">Export CSV</button>
