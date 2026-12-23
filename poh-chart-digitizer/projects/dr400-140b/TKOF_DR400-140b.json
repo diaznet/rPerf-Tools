@@ -1,19 +1,53 @@
 {
+  "rotation": 0,
+  "calY": {
+    "vals": [
+      300,
+      450,
+      600,
+      750,
+      900,
+      1050,
+      1200
+    ],
+    "pts": [
+      {
+        "py": 831.7586078667968,
+        "val": 300
+      },
+      {
+        "py": 733.8600125978033,
+        "val": 450
+      },
+      {
+        "py": 634.4436096502209,
+        "val": 600
+      },
+      {
+        "py": 534.2683028633439,
+        "val": 750
+      },
+      {
+        "py": 435.61080375505594,
+        "val": 900
+      },
+      {
+        "py": 336.953304646768,
+        "val": 1050
+      },
+      {
+        "py": 237.53690169918556,
+        "val": 1200
+      }
+    ],
+    "done": true
+  },
   "cal": {
     "right": {
       "xVals": [
         800,
         900,
         1000
-      ],
-      "yVals": [
-        300,
-        450,
-        600,
-        750,
-        900,
-        1050,
-        1200
       ],
       "xPts": [
         {
@@ -30,43 +64,6 @@
           "px": 1177.0598547458046,
           "py": 831.7586078667968,
           "val": 1000
-        }
-      ],
-      "yPts": [
-        {
-          "px": 1177.0598547458046,
-          "py": 831.7586078667968,
-          "val": 300
-        },
-        {
-          "px": 1177.0598547458046,
-          "py": 733.8600125978033,
-          "val": 450
-        },
-        {
-          "px": 1175.5420470672154,
-          "py": 634.4436096502209,
-          "val": 600
-        },
-        {
-          "px": 1175.5420470672154,
-          "py": 534.2683028633439,
-          "val": 750
-        },
-        {
-          "px": 1174.783143227921,
-          "py": 435.61080375505594,
-          "val": 900
-        },
-        {
-          "px": 1175.5420470672154,
-          "py": 336.953304646768,
-          "val": 1050
-        },
-        {
-          "px": 1174.783143227921,
-          "py": 237.53690169918556,
-          "val": 1200
         }
       ],
       "done": true
@@ -119,6 +116,24 @@
         }
       ],
       "done": true
+    },
+    "headwind": {
+      "xVals": [
+        -10,
+        0,
+        10,
+        20
+      ],
+      "xPts": [],
+      "done": false
+    },
+    "obstacle": {
+      "xVals": [
+        0,
+        15
+      ],
+      "xPts": [],
+      "done": false
     }
   },
   "lines": [
@@ -479,50 +494,2771 @@
       "color": "#ff6b6b"
     }
   ],
-  "gridData": [],
+  "gridData": [
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 4,
+      "distanceM": 332,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 4,
+      "distanceM": 420,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 4,
+      "distanceM": 527,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 6,
+      "distanceM": 337,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 6,
+      "distanceM": 427,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 6,
+      "distanceM": 536,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 8,
+      "distanceM": 342,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 8,
+      "distanceM": 434,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 8,
+      "distanceM": 545,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 10,
+      "distanceM": 347,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 10,
+      "distanceM": 441,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 10,
+      "distanceM": 553,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 12,
+      "distanceM": 351,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 12,
+      "distanceM": 448,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 12,
+      "distanceM": 562,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 14,
+      "distanceM": 356,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 14,
+      "distanceM": 455,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 14,
+      "distanceM": 571,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 16,
+      "distanceM": 361,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 16,
+      "distanceM": 462,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 16,
+      "distanceM": 580,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 18,
+      "distanceM": 366,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 18,
+      "distanceM": 468,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 18,
+      "distanceM": 589,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 20,
+      "distanceM": 371,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 20,
+      "distanceM": 474,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 20,
+      "distanceM": 598,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 22,
+      "distanceM": 376,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 22,
+      "distanceM": 480,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 22,
+      "distanceM": 607,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 24,
+      "distanceM": 381,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 24,
+      "distanceM": 487,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 24,
+      "distanceM": 617,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 26,
+      "distanceM": 385,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 26,
+      "distanceM": 493,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 26,
+      "distanceM": 626,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 28,
+      "distanceM": 390,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 28,
+      "distanceM": 499,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 28,
+      "distanceM": 635,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 30,
+      "distanceM": 395,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 30,
+      "distanceM": 505,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 30,
+      "distanceM": 644,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 32,
+      "distanceM": 400,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 32,
+      "distanceM": 510,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 32,
+      "distanceM": 651,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 34,
+      "distanceM": 405,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 34,
+      "distanceM": 516,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 34,
+      "distanceM": 659,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 36,
+      "distanceM": 410,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 36,
+      "distanceM": 522,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 36,
+      "distanceM": 667,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 38,
+      "distanceM": 415,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 38,
+      "distanceM": 528,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 38,
+      "distanceM": 674,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 40,
+      "distanceM": 420,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 40,
+      "distanceM": 534,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 0,
+      "temperatureC": 40,
+      "distanceM": 682,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -20,
+      "distanceM": 333,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -20,
+      "distanceM": 421,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -20,
+      "distanceM": 529,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -18,
+      "distanceM": 339,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -18,
+      "distanceM": 430,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -18,
+      "distanceM": 539,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -16,
+      "distanceM": 345,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -16,
+      "distanceM": 438,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -16,
+      "distanceM": 550,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -14,
+      "distanceM": 350,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -14,
+      "distanceM": 446,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -14,
+      "distanceM": 560,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -12,
+      "distanceM": 356,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -12,
+      "distanceM": 455,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -12,
+      "distanceM": 570,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -10,
+      "distanceM": 362,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -10,
+      "distanceM": 463,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -10,
+      "distanceM": 581,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -8,
+      "distanceM": 367,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -8,
+      "distanceM": 470,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -8,
+      "distanceM": 592,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -6,
+      "distanceM": 373,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -6,
+      "distanceM": 477,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -6,
+      "distanceM": 603,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -4,
+      "distanceM": 379,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -4,
+      "distanceM": 484,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -4,
+      "distanceM": 614,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -2,
+      "distanceM": 385,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -2,
+      "distanceM": 492,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": -2,
+      "distanceM": 624,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 0,
+      "distanceM": 390,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 0,
+      "distanceM": 499,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 0,
+      "distanceM": 635,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 2,
+      "distanceM": 396,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 2,
+      "distanceM": 506,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 2,
+      "distanceM": 645,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 4,
+      "distanceM": 402,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 4,
+      "distanceM": 513,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 4,
+      "distanceM": 654,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 6,
+      "distanceM": 408,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 6,
+      "distanceM": 520,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 6,
+      "distanceM": 663,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 8,
+      "distanceM": 414,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 8,
+      "distanceM": 526,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 8,
+      "distanceM": 673,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 10,
+      "distanceM": 419,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 10,
+      "distanceM": 533,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 10,
+      "distanceM": 682,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 12,
+      "distanceM": 425,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 12,
+      "distanceM": 540,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 12,
+      "distanceM": 691,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 14,
+      "distanceM": 431,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 14,
+      "distanceM": 547,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 14,
+      "distanceM": 700,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 16,
+      "distanceM": 437,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 16,
+      "distanceM": 555,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 16,
+      "distanceM": 710,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 18,
+      "distanceM": 443,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 18,
+      "distanceM": 563,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 18,
+      "distanceM": 720,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 20,
+      "distanceM": 448,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 20,
+      "distanceM": 571,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 20,
+      "distanceM": 730,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 22,
+      "distanceM": 454,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 22,
+      "distanceM": 579,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 22,
+      "distanceM": 740,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 24,
+      "distanceM": 460,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 24,
+      "distanceM": 587,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 24,
+      "distanceM": 750,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 26,
+      "distanceM": 465,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 26,
+      "distanceM": 595,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 26,
+      "distanceM": 760,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 28,
+      "distanceM": 471,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 28,
+      "distanceM": 603,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 28,
+      "distanceM": 770,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 30,
+      "distanceM": 477,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 30,
+      "distanceM": 610,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 30,
+      "distanceM": 780,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 32,
+      "distanceM": 482,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 32,
+      "distanceM": 618,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 32,
+      "distanceM": 789,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 34,
+      "distanceM": 488,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 34,
+      "distanceM": 625,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 34,
+      "distanceM": 799,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 36,
+      "distanceM": 494,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 36,
+      "distanceM": 632,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 36,
+      "distanceM": 808,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 38,
+      "distanceM": 499,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 38,
+      "distanceM": 639,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 38,
+      "distanceM": 818,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 40,
+      "distanceM": 505,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 40,
+      "distanceM": 646,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 2000,
+      "temperatureC": 40,
+      "distanceM": 827,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -20,
+      "distanceM": 385,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -20,
+      "distanceM": 492,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -20,
+      "distanceM": 625,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -18,
+      "distanceM": 392,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -18,
+      "distanceM": 501,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -18,
+      "distanceM": 638,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -16,
+      "distanceM": 399,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -16,
+      "distanceM": 509,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -16,
+      "distanceM": 649,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -14,
+      "distanceM": 405,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -14,
+      "distanceM": 517,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -14,
+      "distanceM": 660,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -12,
+      "distanceM": 412,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -12,
+      "distanceM": 525,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -12,
+      "distanceM": 670,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -10,
+      "distanceM": 419,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -10,
+      "distanceM": 533,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -10,
+      "distanceM": 681,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -8,
+      "distanceM": 426,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -8,
+      "distanceM": 541,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -8,
+      "distanceM": 692,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -6,
+      "distanceM": 433,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -6,
+      "distanceM": 549,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -6,
+      "distanceM": 703,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -4,
+      "distanceM": 440,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -4,
+      "distanceM": 559,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -4,
+      "distanceM": 715,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -2,
+      "distanceM": 446,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -2,
+      "distanceM": 568,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": -2,
+      "distanceM": 726,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 0,
+      "distanceM": 453,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 0,
+      "distanceM": 577,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 0,
+      "distanceM": 738,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 2,
+      "distanceM": 460,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 2,
+      "distanceM": 587,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 2,
+      "distanceM": 750,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 4,
+      "distanceM": 467,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 4,
+      "distanceM": 596,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 4,
+      "distanceM": 762,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 6,
+      "distanceM": 473,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 6,
+      "distanceM": 606,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 6,
+      "distanceM": 774,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 8,
+      "distanceM": 480,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 8,
+      "distanceM": 614,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 8,
+      "distanceM": 785,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 10,
+      "distanceM": 487,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 10,
+      "distanceM": 623,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 10,
+      "distanceM": 796,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 12,
+      "distanceM": 493,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 12,
+      "distanceM": 631,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 12,
+      "distanceM": 808,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 14,
+      "distanceM": 500,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 14,
+      "distanceM": 639,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 14,
+      "distanceM": 819,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 16,
+      "distanceM": 506,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 16,
+      "distanceM": 648,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 16,
+      "distanceM": 830,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 18,
+      "distanceM": 513,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 18,
+      "distanceM": 656,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 18,
+      "distanceM": 841,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 20,
+      "distanceM": 520,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 20,
+      "distanceM": 664,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 20,
+      "distanceM": 852,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 22,
+      "distanceM": 526,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 22,
+      "distanceM": 672,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 22,
+      "distanceM": 863,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 24,
+      "distanceM": 533,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 24,
+      "distanceM": 685,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 24,
+      "distanceM": 879,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 26,
+      "distanceM": 540,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 26,
+      "distanceM": 698,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 26,
+      "distanceM": 895,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 28,
+      "distanceM": 546,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 28,
+      "distanceM": 712,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 28,
+      "distanceM": 910,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 30,
+      "distanceM": 553,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 30,
+      "distanceM": 725,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 30,
+      "distanceM": 926,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 32,
+      "distanceM": 560,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 32,
+      "distanceM": 738,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 32,
+      "distanceM": 942,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 34,
+      "distanceM": 567,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 34,
+      "distanceM": 750,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 34,
+      "distanceM": 957,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 36,
+      "distanceM": 573,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 36,
+      "distanceM": 759,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 36,
+      "distanceM": 968,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 38,
+      "distanceM": 580,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 38,
+      "distanceM": 768,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 38,
+      "distanceM": 979,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 40,
+      "distanceM": 587,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 40,
+      "distanceM": 776,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 4000,
+      "temperatureC": 40,
+      "distanceM": 990,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -20,
+      "distanceM": 547,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -20,
+      "distanceM": 714,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -20,
+      "distanceM": 913,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -18,
+      "distanceM": 557,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -18,
+      "distanceM": 733,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -18,
+      "distanceM": 936,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -16,
+      "distanceM": 567,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -16,
+      "distanceM": 751,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -16,
+      "distanceM": 958,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -14,
+      "distanceM": 577,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -14,
+      "distanceM": 764,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -14,
+      "distanceM": 974,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -12,
+      "distanceM": 586,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -12,
+      "distanceM": 776,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -12,
+      "distanceM": 990,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -10,
+      "distanceM": 596,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -10,
+      "distanceM": 789,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -10,
+      "distanceM": 1006,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -8,
+      "distanceM": 606,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -8,
+      "distanceM": 801,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -8,
+      "distanceM": 1022,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -6,
+      "distanceM": 615,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -6,
+      "distanceM": 814,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -6,
+      "distanceM": 1038,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -4,
+      "distanceM": 625,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -4,
+      "distanceM": 827,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -4,
+      "distanceM": 1055,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -2,
+      "distanceM": 634,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -2,
+      "distanceM": 839,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": -2,
+      "distanceM": 1070,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 0,
+      "distanceM": 644,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 0,
+      "distanceM": 851,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 0,
+      "distanceM": 1086,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 2,
+      "distanceM": 654,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 2,
+      "distanceM": 862,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 2,
+      "distanceM": 1101,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 4,
+      "distanceM": 664,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 4,
+      "distanceM": 873,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 4,
+      "distanceM": 1116,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 6,
+      "distanceM": 673,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 6,
+      "distanceM": 885,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 6,
+      "distanceM": 1131,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 8,
+      "distanceM": 683,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 8,
+      "distanceM": 896,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 8,
+      "distanceM": 1147,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 10,
+      "distanceM": 693,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 10,
+      "distanceM": 908,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 10,
+      "distanceM": 1162,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 12,
+      "distanceM": 703,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 12,
+      "distanceM": 919,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 12,
+      "distanceM": 1177,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 800,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 14,
+      "distanceM": 712,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 900,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 14,
+      "distanceM": 931,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    },
+    {
+      "weightKg": 1000,
+      "pressureAltitudeFt": 8000,
+      "temperatureC": 14,
+      "distanceM": 1192,
+      "distType": null,
+      "hwPctPerKt": null,
+      "twPctPerKt": null
+    }
+  ],
   "altConfigs": [
     0,
     2000,
     4000,
     8000
   ],
-  "curveConfigs": [
-    {
-      "id": 1,
-      "name": "Curve 1"
+  "curveSections": {
+    "right": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        },
+        {
+          "id": 4,
+          "name": "Curve 4"
+        },
+        {
+          "id": 5,
+          "name": "Curve 5"
+        },
+        {
+          "id": 6,
+          "name": "Curve 6"
+        },
+        {
+          "id": 7,
+          "name": "Curve 7"
+        },
+        {
+          "id": 8,
+          "name": "Curve 8"
+        },
+        {
+          "id": 9,
+          "name": "Curve 9"
+        }
+      ],
+      "nextId": 10
     },
-    {
-      "id": 2,
-      "name": "Curve 2"
+    "headwind": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        }
+      ],
+      "nextId": 4
     },
-    {
-      "id": 3,
-      "name": "Curve 3"
-    },
-    {
-      "id": 4,
-      "name": "Curve 4"
-    },
-    {
-      "id": 5,
-      "name": "Curve 5"
-    },
-    {
-      "id": 6,
-      "name": "Curve 6"
-    },
-    {
-      "id": 7,
-      "name": "Curve 7"
-    },
-    {
-      "id": 8,
-      "name": "Curve 8"
-    },
-    {
-      "id": 9,
-      "name": "Curve 9"
+    "obstacle": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        }
+      ],
+      "nextId": 4
     }
-  ],
-  "nextCurveId": 10
+  },
+  "computeSettings": {
+    "chart-type": "takeoff",
+    "dist-type": "over50",
+    "temp-from": "-20",
+    "temp-to": "40",
+    "temp-step": "2",
+    "weights": "800,900,1000",
+    "wind-samples": "-10,-5,5,10,15,20"
+  }
 }

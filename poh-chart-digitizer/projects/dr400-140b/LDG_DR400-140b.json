@@ -1,18 +1,53 @@
 {
+  "rotation": 0,
+  "calY": {
+    "vals": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700
+    ],
+    "pts": [
+      {
+        "py": 834.5876555493764,
+        "val": 400
+      },
+      {
+        "py": 734.4611192873464,
+        "val": 450
+      },
+      {
+        "py": 634.9341431226937,
+        "val": 500
+      },
+      {
+        "py": 534.8076068606637,
+        "val": 550
+      },
+      {
+        "py": 437.0793109881433,
+        "val": 600
+      },
+      {
+        "py": 338.75145501824545,
+        "val": 650
+      },
+      {
+        "py": 239.2244788535928,
+        "val": 700
+      }
+    ],
+    "done": true
+  },
   "cal": {
     "right": {
       "xVals": [
         800,
         900,
         1000
-      ],
-      "yVals": [
-        400,
-        450,
-        500,
-        550,
-        600,
-        650
       ],
       "xPts": [
         {
@@ -29,38 +64,6 @@
           "px": 1179,
           "py": 833,
           "val": 1000
-        }
-      ],
-      "yPts": [
-        {
-          "px": 1180,
-          "py": 834,
-          "val": 400
-        },
-        {
-          "px": 1180,
-          "py": 734,
-          "val": 450
-        },
-        {
-          "px": 1178,
-          "py": 634,
-          "val": 500
-        },
-        {
-          "px": 1179,
-          "py": 535,
-          "val": 550
-        },
-        {
-          "px": 1179,
-          "py": 437,
-          "val": 600
-        },
-        {
-          "px": 1178,
-          "py": 338,
-          "val": 650
         }
       ],
       "done": true
@@ -113,6 +116,24 @@
         }
       ],
       "done": true
+    },
+    "headwind": {
+      "xVals": [
+        -10,
+        0,
+        10,
+        20
+      ],
+      "xPts": [],
+      "done": false
+    },
+    "obstacle": {
+      "xVals": [
+        0,
+        15
+      ],
+      "xPts": [],
+      "done": false
     }
   },
   "lines": [
@@ -340,43 +361,90 @@
     4000,
     8000
   ],
-  "curveConfigs": [
-    {
-      "id": 1,
-      "name": "Curve 1"
+  "curveSections": {
+    "right": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        },
+        {
+          "id": 4,
+          "name": "Curve 4"
+        },
+        {
+          "id": 5,
+          "name": "Curve 5"
+        },
+        {
+          "id": 6,
+          "name": "Curve 6"
+        },
+        {
+          "id": 7,
+          "name": "Curve 7"
+        },
+        {
+          "id": 8,
+          "name": "Curve 8"
+        },
+        {
+          "id": 9,
+          "name": "Curve 9"
+        }
+      ],
+      "nextId": 10
     },
-    {
-      "id": 2,
-      "name": "Curve 2"
+    "headwind": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        }
+      ],
+      "nextId": 4
     },
-    {
-      "id": 3,
-      "name": "Curve 3"
-    },
-    {
-      "id": 4,
-      "name": "Curve 4"
-    },
-    {
-      "id": 5,
-      "name": "Curve 5"
-    },
-    {
-      "id": 6,
-      "name": "Curve 6"
-    },
-    {
-      "id": 7,
-      "name": "Curve 7"
-    },
-    {
-      "id": 8,
-      "name": "Curve 8"
-    },
-    {
-      "id": 9,
-      "name": "Curve 9"
+    "obstacle": {
+      "configs": [
+        {
+          "id": 1,
+          "name": "Curve 1"
+        },
+        {
+          "id": 2,
+          "name": "Curve 2"
+        },
+        {
+          "id": 3,
+          "name": "Curve 3"
+        }
+      ],
+      "nextId": 4
     }
-  ],
-  "nextCurveId": 10
+  },
+  "computeSettings": {
+    "chart-type": "landing",
+    "dist-type": "over50",
+    "temp-from": "-20",
+    "temp-to": "40",
+    "temp-step": "2",
+    "weights": "800,900,1000",
+    "wind-samples": "-10,-5,5,10,15,20"
+  }
 }
