@@ -55,7 +55,8 @@ For each altitude × temperature × weight (temperatures −20…40 °C step 5 b
 
 - Digitizer: `weightKg, pressureAltitudeFt, temperatureC` + distance column(s) (`takeoffGroundRollM` / `takeoffOver50M` or `landingGroundRollM` / `landingOver50M`) + `headwindTO%/kt, tailwindTO%/kt` (or the LDG variants) when the wind section is active.
 - Temperature is always absolute OAT `temperatureC`; rPerf also stores and interpolates on OAT. Nobody converts.
-- Profile generator: the full 19-column rPerf format (metadata repeated on every row).
+- Profile generator: the full 19-column rPerf format (metadata repeated on every row). Text fields are quoted like rPerf's `_csvEscape` (comma or quote → `"…"`, quotes doubled; newlines become spaces).
+- **Empty is not 0.** A form field left empty, or a cell with no value, is written as an empty cell, never `0`: rPerf reads an empty grass penalty as "not set" (grass is then refused) but `0` as "no penalty", and a `0` tailwind factor means a tailwind changes nothing. So the grass penalty and wind factor fields start empty ("from POH"), and number fields are never read with `parseFloat(x) || default` (that turns a real 0, e.g. a 0 °C limit, into the default).
 
 ## Save / load (digitizer)
 

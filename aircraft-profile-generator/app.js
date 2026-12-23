@@ -155,22 +155,40 @@ function toggleRaw() {
 
 // ── Build output ──
 
+// A number field, or '' when it is empty or unreadable. Never 0 for "not filled in": rPerf
+// reads an empty grass penalty as "not set" and refuses grass, but 0 as "no penalty at all".
+function numField(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return Number.isFinite(v) ? String(v) : '';
+}
+
 function getMeta() {
   return {
     aircraftId: document.getElementById('aircraftId').value,
     registration: document.getElementById('registration').value,
     name: document.getElementById('acName').value,
-    mtowKg: parseFloat(document.getElementById('mtowKg').value) || 0,
-    grassPenalty: parseFloat(document.getElementById('grassPenalty').value) || 0,
+    mtowKg: numField('mtowKg'),
+    grassPenalty: numField('grassPenalty'),
     runwayType: document.getElementById('runwayType').value,
-    hwTo: parseFloat(document.getElementById('hwTo').value) || 0,
-    twTo: parseFloat(document.getElementById('twTo').value) || 0,
-    hwLdg: parseFloat(document.getElementById('hwLdg').value) || 0,
-    twLdg: parseFloat(document.getElementById('twLdg').value) || 0,
-    slopeTo: document.getElementById('slopeTo').value,
-    slopeLdg: document.getElementById('slopeLdg').value,
+    hwTo: numField('hwTo'),
+    twTo: numField('twTo'),
+    hwLdg: numField('hwLdg'),
+    twLdg: numField('twLdg'),
+    slopeTo: numField('slopeTo'),
+    slopeLdg: numField('slopeLdg'),
   };
 }
+
+// Same quoting rule as rPerf's _csvEscape: quote fields containing a comma or a quote, double
+// the quotes. rPerf splits rows on newlines before parsing, so newlines become spaces.
+function csvEscape(v) {
+  const s = (v === undefined || v === null) ? '' : String(v).replace(/[\r\n]+/g, ' ');
+  return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+// '' only when the cell is really empty: a "0" value is kept
+const cell = v => (v === undefined || v === null) ? '' : String(v);
+const orDefault = (v, dflt) => (v === undefined || v === null || v === '') ? dflt : v;
 
 function buildCSV() {
   const m = getMeta();
@@ -191,16 +209,16 @@ function buildCSV() {
     lines.push([
       m.aircraftId, m.registration, m.name, m.mtowKg, m.grassPenalty,
       m.runwayType,
-      pt.weightKg || '', pt.pressureAltitudeFt || '', pt.temperatureC || '',
-      pt.takeoffGroundRollM || '', pt.takeoffOver50M || '',
-      pt.landingGroundRollM || '', pt.landingOver50M || '',
-      pt['headwindTO%/kt'] || formDefaults['headwindTO%/kt'],
-      pt['tailwindTO%/kt'] || formDefaults['tailwindTO%/kt'],
-      pt['headwindLDG%/kt'] || formDefaults['headwindLDG%/kt'],
-      pt['tailwindLDG%/kt'] || formDefaults['tailwindLDG%/kt'],
-      pt['slopeTO%/%'] || formDefaults['slopeTO%/%'],
-      pt['slopeLDG%/%'] || formDefaults['slopeLDG%/%'],
-    ].join(','));
+      cell(pt.weightKg), cell(pt.pressureAltitudeFt), cell(pt.temperatureC),
+      cell(pt.takeoffGroundRollM), cell(pt.takeoffOver50M),
+      cell(pt.landingGroundRollM), cell(pt.landingOver50M),
+      orDefault(pt['headwindTO%/kt'], formDefaults['headwindTO%/kt']),
+      orDefault(pt['tailwindTO%/kt'], formDefaults['tailwindTO%/kt']),
+      orDefault(pt['headwindLDG%/kt'], formDefaults['headwindLDG%/kt']),
+      orDefault(pt['tailwindLDG%/kt'], formDefaults['tailwindLDG%/kt']),
+      orDefault(pt['slopeTO%/%'], formDefaults['slopeTO%/%']),
+      orDefault(pt['slopeLDG%/%'], formDefaults['slopeLDG%/%']),
+    ].map(csvEscape).join(','));
   }
   return lines.join('\n');
 }
