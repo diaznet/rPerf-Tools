@@ -121,7 +121,7 @@ Open `aircraft-profile-generator/index.html` in your browser. This tool creates 
 3. Check the correction factors (headwind/tailwind %/kt, slope %/%). Loading the CSVs **auto-fills** the empty fields from them (smallest headwind credit, largest tailwind penalty); a factor the CSVs don't have stays empty: enter it from the POH, or leave it empty (rPerf then refuses the condition that needs it). A value you type is never overwritten
 4. Click **Generate** — the tool merges on the common key (`weightKg`, `pressureAltitudeFt`, `temperatureC`)
 5. Edit data in the table if needed (modify cells, add/delete rows)
-6. Export as **CSV** — ready for direct import into rPerf
+6. Export as **CSV** — ready for direct import into rPerf (a "Save as" dialog in Chrome and Edge, a download in Firefox and Safari)
 
 **Temperature**: The format uses `temperatureC` (absolute OAT in °C) everywhere. No conversion is applied — values are passed through as-is. The rPerf app interpolates on OAT directly.
 

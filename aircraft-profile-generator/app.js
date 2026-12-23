@@ -261,15 +261,45 @@ function buildCSV() {
 }
 
 
-function doExport() {
-  if (mergedPoints.length === 0) { document.getElementById('genStatus').textContent = 'Generate first.'; return; }
+// Saves text through the browser's "Save as" dialog where there is one (Chrome, Edge), else as a
+// plain download (Firefox, Safari). Returns the saved file's name, or null if the dialog was
+// cancelled. Must be called straight from the click: the dialog needs the user gesture.
+// (Same helper as the digitizer's project.js: the tools share no files.)
+async function saveFile(suggestedName, content, mime, ext, description) {
+  if (window.showSaveFilePicker) {
+    let handle = null;
+    try {
+      handle = await window.showSaveFilePicker({
+        id: 'rperf-generator', suggestedName, types: [{ description, accept: { [mime]: [ext] } }],
+      });
+    } catch (e) {
+      if (e.name === 'AbortError') return null;   // cancelled
+      // anything else (e.g. a page the browser won't allow it on): fall back to a download
+    }
+    if (handle) {
+      const w = await handle.createWritable();
+      await w.write(content);
+      await w.close();
+      return handle.name;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = suggestedName;
+  a.click();
+  return suggestedName;
+}
+
+async function doExport() {
+  const status = document.getElementById('genStatus');
+  if (mergedPoints.length === 0) { status.textContent = 'Generate first.'; return; }
   const m = getMeta();
   const content = buildCSV();
-  const blob = new Blob([content], { type: 'text/csv' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = (m.aircraftId || 'aircraft') + '.csv';
-  a.click();
   document.getElementById('output').value = content;
   document.getElementById('output').style.display = '';
+  try {
+    const name = await saveFile((m.aircraftId || 'aircraft') + '.csv', content, 'text/csv', '.csv', 'rPerf aircraft profile');
+    status.textContent = name ? `Exported as ${name}` : 'Export cancelled.';
+    status.className = 'status';
+  } catch (e) { status.textContent = 'Export failed: ' + e.message; status.className = 'status error'; }
 }
