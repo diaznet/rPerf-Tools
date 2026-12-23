@@ -66,15 +66,16 @@ async function generate() {
   renderTable();
   status.textContent = `${mergedPoints.length} points, columns: ${foundDistCols.join(', ')}`;
   status.className = 'status';
-  // Auto-fill correction factors from loaded CSVs (first non-zero value wins)
+  // Auto-fill the aircraft-wide correction factors from the loaded CSVs, conservatively: the
+  // smallest headwind credit and the largest tailwind penalty; slope: the first value found
   const factorMap = {
-    'headwindTO%/kt': 'hwTo', 'tailwindTO%/kt': 'twTo',
-    'headwindLDG%/kt': 'hwLdg', 'tailwindLDG%/kt': 'twLdg',
-    'slopeTO%/%': 'slopeTo', 'slopeLDG%/%': 'slopeLdg',
+    'headwindTO%/kt': ['hwTo', Math.min], 'tailwindTO%/kt': ['twTo', Math.max],
+    'headwindLDG%/kt': ['hwLdg', Math.min], 'tailwindLDG%/kt': ['twLdg', Math.max],
+    'slopeTO%/%': ['slopeTo', null], 'slopeLDG%/%': ['slopeLdg', null],
   };
-  for (const [csvCol, formId] of Object.entries(factorMap)) {
-    const val = rows.find(r => r[csvCol] && r[csvCol] !== '' && parseFloat(r[csvCol]) !== 0)?.[csvCol];
-    if (val) document.getElementById(formId).value = val;
+  for (const [csvCol, [formId, pick]] of Object.entries(factorMap)) {
+    const vals = rows.map(r => parseFloat(r[csvCol])).filter(v => Number.isFinite(v) && v > 0);
+    if (vals.length) document.getElementById(formId).value = pick ? pick(...vals) : vals[0];
   }
 
   document.getElementById('loadStatus').textContent = `Loaded ${rows.length} rows from ${document.getElementById('csvFiles').files.length} file(s).`;
