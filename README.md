@@ -123,7 +123,7 @@ Open `aircraft-profile-generator/index.html` in your browser. This tool creates 
 5. Edit data in the table if needed (modify cells, add/delete rows)
 6. Export as **CSV** — ready for direct import into rPerf
 
-**Temperature**: The format uses `temperatureC` (absolute OAT in °C) everywhere. No conversion is applied — values are passed through as-is. The rPerf app internally converts to delta ISA for interpolation.
+**Temperature**: The format uses `temperatureC` (absolute OAT in °C) everywhere. No conversion is applied — values are passed through as-is. The rPerf app interpolates on OAT directly.
 
 See `plane_samples/` for example output files.
 
