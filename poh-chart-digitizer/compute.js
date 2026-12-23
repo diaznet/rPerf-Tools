@@ -255,7 +255,9 @@ function computeGrid() {
             weightKg: wt,
             pressureAltitudeFt: alt,
             temperatureC: temp,
-            distanceM: Math.round(baseDist),
+            // Whole metres, rounded UP: rounding to nearest could publish up to 0.5 m short (the
+            // epsilon keeps a reading that is a whole number up to float noise from gaining 1 m)
+            distanceM: Math.ceil(baseDist - 1e-6),
             distType: hasObstacle ? (obsX === 0 ? 'groundroll' : 'over50') : null,
             hwPctPerKt,
             twPctPerKt,

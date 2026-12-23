@@ -51,7 +51,9 @@ For each altitude × temperature × weight (temperatures −20…40 °C step 5 b
 2. Gross Weight: follow the curves from the entry X (leftmost curve point) to the weight (`followCurves`).
 3. Wind (if active): distances are always computed at **0 kt** (the baseline). For each user wind sample, `pctPerKt = (dWind − dBase) / dBase / |kt| × 100`; samples the chart can't be read at (e.g. −10 kt on a chart that stops at −5) are skipped. Per point, the CSV gets the **smallest** headwind value and the **largest** tailwind value: rPerf applies the factor as a straight line and the curves flatten with wind, so an average over-credits strong headwinds. The status bar shows the mean of the per-point values.
 4. Obstacle (if active): run at 0 m (ground roll) and 15 m (over 50 ft), producing both distance columns from one chart (the distance-type dropdown is hidden).
-5. Read the distance from the last active section's Y calibration.
+5. Read the distance from the last active section's Y calibration, rounded **up** to whole metres (rounding to nearest published up to 0.5 m short).
+
+The frame is the Y calibration's range: a reading above the highest calibrated value is dropped as off the chart. So calibrate Y up to the frame's top line, even when its last label is lower (DR400 landing: labels stop at 650 m, the frame and guide lines reach 700 m).
 
 ## Output CSV
 
@@ -62,7 +64,7 @@ For each altitude × temperature × weight (temperatures −20…40 °C step 5 b
 
 ## Save / load (digitizer)
 
-Project JSON holds calibration for all sections, traced lines, altitude and curve configs, and the computed grid; the filename matches the image. The image itself is not saved and must be reloaded. Loading stays compatible with the old 2-point calibration and single-section curve formats; keep it that way.
+Project JSON holds calibration for all sections, traced lines, altitude and curve configs, the computed grid and the Compute & Export settings; the filename matches the image. The image itself is not saved and must be reloaded. Loading stays compatible with the old 2-point calibration and single-section curve formats; keep it that way.
 
 ## UI notes
 
