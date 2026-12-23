@@ -66,16 +66,27 @@ async function generate() {
   renderTable();
   status.textContent = `${mergedPoints.length} points, columns: ${foundDistCols.join(', ')}`;
   status.className = 'status';
-  // Auto-fill the aircraft-wide correction factors from the loaded CSVs, conservatively: the
-  // smallest headwind credit and the largest tailwind penalty; slope: the first value found
+  // Aircraft-wide correction factors: only EMPTY fields are filled from the loaded CSVs (never
+  // overwrite what the pilot typed), conservatively: the smallest headwind credit and the largest
+  // tailwind penalty; slope: the first value found. Per-point values in the CSVs are kept on their
+  // points, and in rPerf they override the aircraft-wide value: say so.
   const factorMap = {
     'headwindTO%/kt': ['hwTo', Math.min], 'tailwindTO%/kt': ['twTo', Math.max],
     'headwindLDG%/kt': ['hwLdg', Math.min], 'tailwindLDG%/kt': ['twLdg', Math.max],
     'slopeTO%/%': ['slopeTo', null], 'slopeLDG%/%': ['slopeLdg', null],
   };
+  const perPoint = [];
   for (const [csvCol, [formId, pick]] of Object.entries(factorMap)) {
     const vals = rows.map(r => parseFloat(r[csvCol])).filter(v => Number.isFinite(v) && v > 0);
-    if (vals.length) document.getElementById(formId).value = pick ? pick(...vals) : vals[0];
+    if (!vals.length) continue;
+    const field = document.getElementById(formId);
+    if (field.value.trim() === '') field.value = pick ? pick(...vals) : vals[0];
+    perPoint.push(`${csvCol} ${Math.min(...vals)}–${Math.max(...vals)} on ${vals.length} points`);
+  }
+  if (perPoint.length) {
+    status.textContent += `. Per-point factors in the CSVs (${perPoint.join('; ')}) override the aircraft-wide value in rPerf:`
+      + ' to use only the values above, recompute the chart with the wind samples field empty.';
+    status.className = 'status error';
   }
 
   document.getElementById('loadStatus').textContent = `Loaded ${rows.length} rows from ${document.getElementById('csvFiles').files.length} file(s).`;
