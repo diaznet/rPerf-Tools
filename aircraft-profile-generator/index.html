@@ -29,8 +29,19 @@
 </div>
 
 <div class="card">
-  <h2>2. Correction Factors</h2>
-  <p>Wind: % distance change per knot. Slope: % distance change per % slope.</p>
+  <h2>2. Load Performance CSVs</h2>
+  <p>Load one or more CSVs from the digitizer. Each must have weightKg, pressureAltitudeFt, temperatureC, and one distance column.
+    Correction factors found in the CSVs fill the empty fields below.</p>
+  <div class="grid2">
+    <div class="field"><label>CSV file(s):</label><input type="file" id="csvFiles" accept=".csv" multiple onchange="loadFiles()"></div>
+  </div>
+  <p class="status" id="loadStatus"></p>
+</div>
+
+<div class="card">
+  <h2>3. Correction Factors</h2>
+  <p>Wind: % distance change per knot. Slope: % distance change per % slope.
+    Filled from the loaded CSVs when they have them (smallest headwind credit, largest tailwind penalty); otherwise from the POH, or left empty.</p>
   <div class="grid2">
     <div class="field"><label>Headwind TO (%/kt):</label><input type="number" id="hwTo" value="" step="0.1" placeholder="from POH"></div>
     <div class="field"><label>Tailwind TO (%/kt):</label><input type="number" id="twTo" value="" step="0.1" placeholder="from POH"></div>
@@ -43,15 +54,6 @@
     <div class="field"><label>Slope TO (%/%):</label><input type="number" id="slopeTo" value="" step="0.1" placeholder="optional"></div>
     <div class="field"><label>Slope LDG (%/%):</label><input type="number" id="slopeLdg" value="" step="0.1" placeholder="optional"></div>
   </div>
-</div>
-
-<div class="card">
-  <h2>3. Load Performance CSVs</h2>
-  <p>Load one or more CSVs from the digitizer. Each must have weightKg, pressureAltitudeFt, temperatureC, and one distance column.</p>
-  <div class="grid2">
-    <div class="field"><label>CSV file(s):</label><input type="file" id="csvFiles" accept=".csv" multiple></div>
-  </div>
-  <p class="status" id="loadStatus"></p>
 </div>
 
 <div class="card">

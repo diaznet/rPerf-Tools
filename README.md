@@ -117,8 +117,8 @@ The exported CSV uses rPerf-compatible headers: `weightKg`, `pressureAltitudeFt`
 Open `aircraft-profile-generator/index.html` in your browser. This tool creates a complete aircraft profile for rPerf:
 
 1. Fill in aircraft info (ID, registration, name, MTOW, runway type)
-2. Set correction factors (headwind/tailwind %/kt, slope %/%) — these are **auto-filled** if the loaded CSVs already contain them
-3. Load one or more digitized CSVs (takeoff and/or landing)
+2. Load one or more digitized CSVs (takeoff and/or landing)
+3. Check the correction factors (headwind/tailwind %/kt, slope %/%). Loading the CSVs **auto-fills** the empty fields from them (smallest headwind credit, largest tailwind penalty); a factor the CSVs don't have stays empty: enter it from the POH, or leave it empty (rPerf then refuses the condition that needs it). A value you type is never overwritten
 4. Click **Generate** — the tool merges on the common key (`weightKg`, `pressureAltitudeFt`, `temperatureC`)
 5. Edit data in the table if needed (modify cells, add/delete rows)
 6. Export as **CSV** — ready for direct import into rPerf

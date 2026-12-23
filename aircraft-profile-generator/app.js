@@ -66,30 +66,55 @@ async function generate() {
   renderTable();
   status.textContent = `${mergedPoints.length} points, columns: ${foundDistCols.join(', ')}`;
   status.className = 'status';
-  // Aircraft-wide correction factors: only EMPTY fields are filled from the loaded CSVs (never
-  // overwrite what the pilot typed), conservatively: the smallest headwind credit and the largest
-  // tailwind penalty; slope: the first value found. Per-point values in the CSVs are kept on their
-  // points, and in rPerf they override the aircraft-wide value: say so.
-  const factorMap = {
-    'headwindTO%/kt': ['hwTo', Math.min], 'tailwindTO%/kt': ['twTo', Math.max],
-    'headwindLDG%/kt': ['hwLdg', Math.min], 'tailwindLDG%/kt': ['twLdg', Math.max],
-    'slopeTO%/%': ['slopeTo', null], 'slopeLDG%/%': ['slopeLdg', null],
-  };
-  const perPoint = [];
-  for (const [csvCol, [formId, pick]] of Object.entries(factorMap)) {
-    const vals = rows.map(r => parseFloat(r[csvCol])).filter(v => Number.isFinite(v) && v > 0);
-    if (!vals.length) continue;
-    const field = document.getElementById(formId);
-    if (field.value.trim() === '') field.value = pick ? pick(...vals) : vals[0];
-    perPoint.push(`${csvCol} ${Math.min(...vals)}–${Math.max(...vals)} on ${vals.length} points`);
-  }
-  if (perPoint.length) {
-    status.textContent += `. Per-point factors in the CSVs (${perPoint.join('; ')}) override the aircraft-wide value in rPerf:`
-      + ' to use only the values above, recompute the chart with the wind samples field empty.';
-    status.className = 'status error';
-  }
+  autofillFactors(rows);
+}
 
-  document.getElementById('loadStatus').textContent = `Loaded ${rows.length} rows from ${document.getElementById('csvFiles').files.length} file(s).`;
+// ── Correction factors from the loaded CSVs ──
+
+const FACTOR_FIELDS = {
+  'headwindTO%/kt': ['hwTo', Math.min], 'tailwindTO%/kt': ['twTo', Math.max],
+  'headwindLDG%/kt': ['hwLdg', Math.min], 'tailwindLDG%/kt': ['twLdg', Math.max],
+  'slopeTO%/%': ['slopeTo', null], 'slopeLDG%/%': ['slopeLdg', null],
+};
+
+// A field the pilot types in is theirs: autofill never touches it again
+for (const [formId] of Object.values(FACTOR_FIELDS)) {
+  document.getElementById(formId).addEventListener('input', e => delete e.target.dataset.auto);
+}
+
+// Fills the aircraft-wide factor fields from the CSVs, conservatively: the smallest headwind
+// credit and the largest tailwind penalty; slope: the first value found. Only fields that are
+// empty or were filled by a previous load are written, so a value the pilot typed is never
+// overwritten, and a factor the new CSVs don't have is emptied again rather than left stale.
+function autofillFactors(rows) {
+  const filled = [];
+  for (const [csvCol, [formId, pick]] of Object.entries(FACTOR_FIELDS)) {
+    const field = document.getElementById(formId);
+    const isAuto = field.dataset.auto === '1';
+    if (field.value.trim() !== '' && !isAuto) continue;
+    const vals = rows.map(r => parseFloat(r[csvCol])).filter(v => Number.isFinite(v) && v > 0);
+    if (vals.length) {
+      field.value = String(pick ? pick(...vals) : vals[0]);
+      field.dataset.auto = '1';
+      const range = Math.min(...vals) === Math.max(...vals) ? `${vals[0]}` : `${Math.min(...vals)}–${Math.max(...vals)}`;
+      filled.push(`${csvCol} = ${field.value} (CSV ${range} on ${vals.length} points)`);
+    } else if (isAuto) {
+      field.value = '';
+      delete field.dataset.auto;
+    }
+  }
+  return filled;
+}
+
+async function loadFiles() {
+  const load = document.getElementById('loadStatus');
+  const rows = await readFiles();
+  const n = document.getElementById('csvFiles').files.length;
+  if (!rows.length) { load.textContent = n ? 'No rows found.' : ''; return; }
+  const filled = autofillFactors(rows);
+  load.textContent = `Loaded ${rows.length} rows from ${n} file(s). `
+    + (filled.length ? `Correction factors filled from the CSVs: ${filled.join('; ')}. Points keep their own values.`
+                     : 'No correction factors in the CSVs: enter them from the POH, or leave empty.');
 }
 
 // ── Editable table ──

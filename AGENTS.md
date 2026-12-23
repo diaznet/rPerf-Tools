@@ -17,7 +17,7 @@ Browser tools that turn graphical POH performance charts into CSV data for the *
 ## Two-tool workflow
 
 1. **POH Chart Digitizer**: digitize one chart at a time (takeoff or landing) and export a CSV of distances, with wind correction factors when the chart has a wind section.
-2. **Aircraft Profile Generator**: load several digitized CSVs, merge them on `weightKg` + `pressureAltitudeFt` + `temperatureC` (exact string match, no conversion), add aircraft metadata and correction factors (auto-filled from the CSVs: first non-zero value wins), edit in a table (edit/add/delete rows, raw CSV view), and export the final 19-column rPerf CSV. One runway type per export.
+2. **Aircraft Profile Generator**: load several digitized CSVs, merge them on `weightKg` + `pressureAltitudeFt` + `temperatureC` (exact string match, no conversion), add aircraft metadata and correction factors (auto-filled from the CSVs as soon as they are loaded, into empty fields only, never over a typed value: smallest headwind credit, largest tailwind penalty, first slope value; a factor the CSVs lack stays empty), edit in a table (edit/add/delete rows, raw CSV view), and export the final 19-column rPerf CSV. One runway type per export.
 
 ## How the charts work (core domain model)
 
