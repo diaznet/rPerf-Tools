@@ -1,12 +1,27 @@
 // ── Interpolation Helpers ──
+//
+// A traced line or curve is only read where it was traced. Outside it the chart publishes
+// nothing (a line that leaves the frame, a curve that stops), so the helpers return null and
+// the grid point is skipped. Holding the last traced value instead (the old behaviour) invented
+// distances that were too short, e.g. DA20 10 000 ft above 18 °C read as the chart's 1000 m top.
 
-// Left line: given a temperature, return the pixel Y on that altitude line
+// How far past a traced end still counts as on the line: 1% of the section's calibrated span
+function sectionTolerancePx(section) {
+  const px = cal[section].xPts.map(p => p.px);
+  return px.length >= 2 ? (Math.max(...px) - Math.min(...px)) * 0.01 : 0;
+}
+
+// Left line: given a temperature, return the pixel Y on that altitude line, or null off the line
 function leftLinePyAtTemp(line, tempC) {
   const realPts = line.points.map(p => {
     const r = pxToReal('left', p.px, p.py);
     return { temp: r.x, py: p.py };
   }).sort((a, b) => a.temp - b.temp);
 
+  const xVals = cal.left.xVals;
+  const tol = (Math.max(...xVals) - Math.min(...xVals)) * 0.01;
+  if (tempC < realPts[0].temp - tol || tempC > realPts[realPts.length - 1].temp + tol) return null;
+  // Within the tolerance past an end (tracing imprecision): the end value
   if (tempC <= realPts[0].temp) return realPts[0].py;
   if (tempC >= realPts[realPts.length - 1].temp) return realPts[realPts.length - 1].py;
   for (let i = 0; i < realPts.length - 1; i++) {
@@ -15,12 +30,13 @@ function leftLinePyAtTemp(line, tempC) {
       return realPts[i].py + t * (realPts[i + 1].py - realPts[i].py);
     }
   }
-  return realPts[0].py;
+  return null;
 }
 
-// Given a reference curve and a pixel X, return the pixel Y on that curve
-function curvePyAtPx(curve, targetPx) {
+// Given a reference curve and a pixel X, return the pixel Y on that curve, or null off the curve
+function curvePyAtPx(curve, targetPx, tolPx = 0) {
   const pts = [...curve.points].sort((a, b) => a.px - b.px);
+  if (targetPx < pts[0].px - tolPx || targetPx > pts[pts.length - 1].px + tolPx) return null;
   if (targetPx <= pts[0].px) return pts[0].py;
   if (targetPx >= pts[pts.length - 1].px) return pts[pts.length - 1].py;
   for (let i = 0; i < pts.length - 1; i++) {
@@ -29,33 +45,32 @@ function curvePyAtPx(curve, targetPx) {
       return pts[i].py + t * (pts[i + 1].py - pts[i].py);
     }
   }
-  return pts[0].py;
+  return null;
 }
 
-// Follow reference curves from entryPx to targetPx given a crossover pixel Y.
-function followCurves(refCurves, crossoverPy, entryPx, targetPx) {
+// True when a distance read off the chart lies inside the frame (the Y calibration's range)
+function insideFrame(py) {
+  if (py == null) return false;
+  const vals = calY.pts.map(p => p.val);
+  const lo = Math.min(...vals), hi = Math.max(...vals), tol = (hi - lo) * 0.005;
+  const d = pyToDistance(py);
+  return d >= lo - tol && d <= hi + tol;
+}
+
+// Follow reference curves from entryPx to targetPx given a crossover pixel Y; null when fewer
+// than two curves span both X positions (no guessing from curves that stop short).
+function followCurves(refCurves, crossoverPy, entryPx, targetPx, tolPx = 0) {
   if (refCurves.length === 0) return crossoverPy;
+  if (crossoverPy == null) return null;
 
-  // Only use curves that span both the entry and target X positions
-  const activeCurves = refCurves.filter(c => {
-    const pts = c.points;
-    const minPx = Math.min(...pts.map(p => p.px));
-    const maxPx = Math.max(...pts.map(p => p.px));
-    return minPx <= entryPx + 1 && maxPx >= targetPx - 1;
-  });
+  const curves = refCurves.filter(c => curvePyAtPx(c, entryPx, tolPx) != null && curvePyAtPx(c, targetPx, tolPx) != null);
+  if (curves.length < 2) return null;
 
-  // Fall back to all curves if none span the full range
-  const curves = activeCurves.length >= 2 ? activeCurves : refCurves;
-
-  const order = curves.map((c, i) => ({ idx: i, entryPy: curvePyAtPx(c, entryPx) }))
+  const order = curves.map((c, i) => ({ idx: i, entryPy: curvePyAtPx(c, entryPx, tolPx) }))
     .sort((a, b) => a.entryPy - b.entryPy);
 
   const sortedEntryPy = order.map(o => o.entryPy);
-  const sortedTargetPy = order.map(o => curvePyAtPx(curves[o.idx], targetPx));
-
-  if (sortedEntryPy.length === 1) {
-    return sortedTargetPy[0] + (crossoverPy - sortedEntryPy[0]);
-  }
+  const sortedTargetPy = order.map(o => curvePyAtPx(curves[o.idx], targetPx, tolPx));
 
   for (let i = 0; i < sortedEntryPy.length - 1; i++) {
     const yA = sortedEntryPy[i], yB = sortedEntryPy[i + 1];
@@ -65,16 +80,9 @@ function followCurves(refCurves, crossoverPy, entryPx, targetPx) {
     }
   }
 
-  if (crossoverPy < sortedEntryPy[0]) {
-    const yA = sortedEntryPy[0], yB = sortedEntryPy[1];
-    const f = (yB === yA) ? 0 : (crossoverPy - yA) / (yB - yA);
-    return sortedTargetPy[0] + f * (sortedTargetPy[1] - sortedTargetPy[0]);
-  }
-
-  const n = sortedEntryPy.length;
-  const yA = sortedEntryPy[n - 2], yB = sortedEntryPy[n - 1];
-  const f = (yB === yA) ? 0 : (crossoverPy - yA) / (yB - yA);
-  return sortedTargetPy[n - 2] + f * (sortedTargetPy[n - 1] - sortedTargetPy[n - 2]);
+  // Outside the curves that span the move: no extrapolation (it can err short), the point is left
+  // out and rPerf uses the nearest published value instead
+  return null;
 }
 
 // ── Section helpers ──
@@ -84,8 +92,9 @@ function isSectionActive(section) {
 }
 
 function processSection(section, crossoverPy, targetXVal) {
-  const refCurves = lines.filter(l => l.side === section);
+  let refCurves = lines.filter(l => l.side === section);
   if (refCurves.length === 0) return crossoverPy;
+  if (crossoverPy == null) return null;
 
   // For the wind section, entry is at 0 kt (the crossover from the previous section).
   // For other sections, entry is at the leftmost calibrated X value.
@@ -102,7 +111,20 @@ function processSection(section, crossoverPy, targetXVal) {
 
   const entryPx = realXToPx(section, entryXVal);
   const targetPx = realXToPx(section, targetXVal);
-  return followCurves(refCurves, crossoverPy, entryPx, targetPx);
+  const tol = sectionTolerancePx(section);
+
+  if (section === 'headwind') {
+    // Only follow curves that move the distance the physical way: shorter into a headwind, longer
+    // with a tailwind. Guide lines drawn for another purpose (e.g. dashed lines in the tailwind
+    // area) would otherwise be mixed with the wind curves and give meaningless factors.
+    refCurves = refCurves.filter(c => {
+      const a = curvePyAtPx(c, entryPx, tol), b = curvePyAtPx(c, targetPx, tol);
+      if (a == null || b == null) return false;
+      const dEntry = pyToDistance(a), dTarget = pyToDistance(b);
+      return targetXVal > entryXVal ? dTarget <= dEntry : dTarget >= dEntry;
+    });
+  }
+  return followCurves(refCurves, crossoverPy, entryPx, targetPx, tol);
 }
 
 function readDistance(py) {
@@ -110,18 +132,23 @@ function readDistance(py) {
 }
 
 // Compute distance for one (alt, temp, weight) combo at a given wind value.
-// Returns the distance in meters from the last active section.
+// Returns the distance in meters from the last active section, or null when any section's
+// reading leaves the traced lines or the chart's frame (the POH publishes no value there).
 function computeOnePoint(leftLine, temp, wt, rightCurves, entryPx, windVal, hasHeadwind, hasObstacle, obstacleX) {
   const crossoverPy = leftLinePyAtTemp(leftLine, temp);
+  if (!insideFrame(crossoverPy)) return null;
   const targetPx = realXToPx('right', wt);
-  let py = followCurves(rightCurves, crossoverPy, entryPx, targetPx);
+  let py = followCurves(rightCurves, crossoverPy, entryPx, targetPx, sectionTolerancePx('right'));
+  if (!insideFrame(py)) return null;
 
   if (hasHeadwind) {
     py = processSection('headwind', py, windVal);
+    if (!insideFrame(py)) return null;
   }
 
   if (hasObstacle) {
     py = processSection('obstacle', py, obstacleX);
+    if (!insideFrame(py)) return null;
   }
 
   return readDistance(py);
@@ -192,6 +219,18 @@ function computeGrid() {
   const altValues = [...new Set(leftLines.map(l => l.value))];
 
   gridData = [];
+  let offChart = 0;
+
+  // %/kt over the wind samples the chart can be read at (null when none can). rPerf applies it as a
+  // straight line, but the wind curves are not straight, so take the conservative sample: the
+  // smallest headwind credit and the largest tailwind penalty (an average over-credits strong winds).
+  const windFactor = (samples, baseDist, readAt, pick) => {
+    const f = samples.map(kt => {
+      const d = readAt(kt);
+      return d == null ? null : Math.abs(((d - baseDist) / baseDist) * 100 / Math.abs(kt));
+    }).filter(v => v != null);
+    return f.length ? Math.round(pick(...f) * 100) / 100 : null;
+  };
 
   for (const alt of altValues) {
     const leftLine = leftLines.find(l => l.value === alt);
@@ -202,30 +241,14 @@ function computeGrid() {
         for (const obsX of obstacleVals) {
           // Baseline: compute at 0 kt wind
           const baseDist = computeOnePoint(leftLine, temp, wt, rightCurves, entryPx, 0, hasHeadwind, hasObstacle, obsX);
+          if (baseDist == null) { offChart++; continue; } // not published: leave it out, never clamp
 
-          // Per-point wind factors
+          // Per-point wind factors (samples off the chart, e.g. beyond its wind axis, are skipped)
           let hwPctPerKt = null, twPctPerKt = null;
           if (hasHeadwind && baseDist > 0) {
-            const hwSamples = windSamples.filter(v => v > 0);
-            const twSamples = windSamples.filter(v => v < 0);
-
-            if (hwSamples.length > 0) {
-              let sum = 0;
-              for (const windKt of hwSamples) {
-                const windDist = computeOnePoint(leftLine, temp, wt, rightCurves, entryPx, windKt, true, hasObstacle, obsX);
-                sum += ((windDist - baseDist) / baseDist) * 100 / windKt;
-              }
-              hwPctPerKt = Math.round(Math.abs(sum / hwSamples.length) * 100) / 100;
-            }
-
-            if (twSamples.length > 0) {
-              let sum = 0;
-              for (const windKt of twSamples) {
-                const windDist = computeOnePoint(leftLine, temp, wt, rightCurves, entryPx, windKt, true, hasObstacle, obsX);
-                sum += ((windDist - baseDist) / baseDist) * 100 / Math.abs(windKt);
-              }
-              twPctPerKt = Math.round(Math.abs(sum / twSamples.length) * 100) / 100;
-            }
+            const readAt = kt => computeOnePoint(leftLine, temp, wt, rightCurves, entryPx, kt, true, hasObstacle, obsX);
+            hwPctPerKt = windFactor(windSamples.filter(v => v > 0), baseDist, readAt, Math.min);
+            twPctPerKt = windFactor(windSamples.filter(v => v < 0), baseDist, readAt, Math.max);
           }
 
           gridData.push({
@@ -276,7 +299,7 @@ function computeGrid() {
 
     const header = `weightKg,pressureAltitudeFt,temperatureC,${grCol},${ovCol}${hasWindCols ? `,${hwCol},${twCol}` : ''}`;
     const rows = [...merged.values()].map(r => {
-      let row = `${r.weightKg},${r.pressureAltitudeFt},${r.temperatureC},${r.groundRollM},${r.over50M}`;
+      let row = `${r.weightKg},${r.pressureAltitudeFt},${r.temperatureC},${r.groundRollM ?? ''},${r.over50M ?? ''}`;
       if (hasWindCols) row += `,${r.hwPctPerKt ?? ''},${r.twPctPerKt ?? ''}`;
       return row;
     });
@@ -292,8 +315,9 @@ function computeGrid() {
     out.value = header + '\n' + rows.join('\n');
   }
 
-  const uniquePoints = hasObstacle ? gridData.length / 2 : gridData.length;
+  const uniquePoints = hasObstacle ? new Set(gridData.map(r => `${r.weightKg}|${r.pressureAltitudeFt}|${r.temperatureC}`)).size : gridData.length;
   let msg = `Computed ${uniquePoints} data points (0 kt wind baseline).`;
+  if (offChart) msg += ` ${offChart} off the chart (beyond a traced line or the frame) left out: the POH publishes no value there.`;
   if (wf) {
     msg += ` Avg wind factors: headwind ${wf.headwindPctPerKt}%/kt, tailwind ${wf.tailwindPctPerKt}%/kt (per-point values in CSV).`;
   }
@@ -338,7 +362,7 @@ function exportCSV() {
 
     const header = `weightKg,pressureAltitudeFt,temperatureC,${grCol},${ovCol}${hasWindCols ? `,${hwCol},${twCol}` : ''}`;
     const rows = [...merged.values()].map(r => {
-      let row = `${r.weightKg},${r.pressureAltitudeFt},${r.temperatureC},${r.groundRollM},${r.over50M}`;
+      let row = `${r.weightKg},${r.pressureAltitudeFt},${r.temperatureC},${r.groundRollM ?? ''},${r.over50M ?? ''}`;
       if (hasWindCols) row += `,${r.hwPctPerKt ?? ''},${r.twPctPerKt ?? ''}`;
       return row;
     });

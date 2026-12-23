@@ -99,7 +99,7 @@ Same process as step 7, but for the obstacle section's reference curves. Skip if
 
 1. Set the temperature range and step (default: -20 to 40°C, step 5°C)
 2. Enter the weights to sample (default: 800, 900, 1000 kg)
-3. If the wind section is active, enter **wind sample values** (default: -10, -5, 5, 10, 15, 20 kt). The tool computes baseline distances at 0 kt, then samples each wind value to derive average **headwind %/kt** and **tailwind %/kt** correction factors.
+3. If the wind section is active, enter **wind sample values** (default: -10, -5, 5, 10, 15, 20 kt). The tool computes baseline distances at 0 kt, then samples each wind value to derive **headwind %/kt** and **tailwind %/kt** correction factors per point, keeping the conservative one (smallest headwind credit, largest tailwind penalty). Samples beyond the chart's wind axis are skipped. Check the tailwind factor against the POH text before using it.
 4. Select chart type (**Takeoff** or **Landing**)
 5. If the obstacle section is **not** active, select distance type (**Ground Roll** or **Over 50ft/15m**). If it **is** active, both are computed automatically.
 6. Click **Compute Grid**

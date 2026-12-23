@@ -30,7 +30,9 @@ POH charts have up to four sections that chain left to right and share one pixel
 
 Key points, and frequent sources of mistakes:
 - Only the OAT section has altitude lines. The reference curves in the other sections are guide lines: they are **not** paired with altitudes and carry no altitude labels.
-- Each section is a flow field: enter at the crossover Y from the previous section, find its fractional position between the curves at the entry X, keep that fraction to the target X (extrapolate linearly outside the curves). That output Y becomes the next section's input.
+- Each section is a flow field: enter at the crossover Y from the previous section, find its fractional position between the curves at the entry X, keep that fraction to the target X. That output Y becomes the next section's input.
+- **Off the chart = no value, never a clamped one.** A grid point is left out of the CSV when any reading falls outside what was traced: a temperature past the end of its altitude line, a crossover outside the curves that span both X positions (no extrapolation; fewer than two such curves = no reading), or a reading outside the frame (Y calibration range ± 0.5%). A traced end counts up to 1% of the section's calibrated span past it (tracing imprecision). Holding the last value instead made the DA20 sample read 1008 m where the chart leaves its 1000 m frame (10 000 ft above 18 °C). rPerf then uses the nearest published value below, or errors above.
+- Wind curves are only followed where they move the distance the physical way (shorter into a headwind, longer with a tailwind): the DA20 chart's dashed guide lines in the tailwind area were otherwise mixed in and gave tailwind factors near 0.
 - Sections are optional: a section with no calibration or curves is skipped.
 
 ## Calibration
@@ -47,7 +49,7 @@ Key points, and frequent sources of mistakes:
 For each altitude × temperature × weight (temperatures −20…40 °C step 5 by default, configurable):
 1. OAT: pixel Y on the altitude line at that temperature (`leftLinePyAtTemp`).
 2. Gross Weight: follow the curves from the entry X (leftmost curve point) to the weight (`followCurves`).
-3. Wind (if active): distances are always computed at **0 kt** (the baseline). For each user wind sample, `pctPerKt = (dWind − dBase) / dBase / |kt| × 100`; headwind samples and tailwind samples are averaged separately, per point. Averages are shown in the status bar; per-point values go into the CSV.
+3. Wind (if active): distances are always computed at **0 kt** (the baseline). For each user wind sample, `pctPerKt = (dWind − dBase) / dBase / |kt| × 100`; samples the chart can't be read at (e.g. −10 kt on a chart that stops at −5) are skipped. Per point, the CSV gets the **smallest** headwind value and the **largest** tailwind value: rPerf applies the factor as a straight line and the curves flatten with wind, so an average over-credits strong headwinds. The status bar shows the mean of the per-point values.
 4. Obstacle (if active): run at 0 m (ground roll) and 15 m (over 50 ft), producing both distance columns from one chart (the distance-type dropdown is hidden).
 5. Read the distance from the last active section's Y calibration.
 
