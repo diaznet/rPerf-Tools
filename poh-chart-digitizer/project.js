@@ -3,16 +3,43 @@
 // The "Compute & Export" fields, saved with the project so a reload computes the same grid
 const COMPUTE_FIELDS = ['chart-type', 'dist-type', 'temp-from', 'temp-to', 'temp-step', 'weights', 'wind-samples'];
 
-function saveProject() {
+// Saves text through the browser's "Save as" dialog where there is one (Chrome, Edge), else as a
+// plain download (Firefox, Safari). Returns the saved file's name, or null if the dialog was
+// cancelled. Must be called straight from the click: the dialog needs the user gesture.
+async function saveFile(suggestedName, content, mime, ext, description) {
+  if (window.showSaveFilePicker) {
+    let handle = null;
+    try {
+      handle = await window.showSaveFilePicker({
+        id: 'rperf-digitizer', suggestedName, types: [{ description, accept: { [mime]: [ext] } }],
+      });
+    } catch (e) {
+      if (e.name === 'AbortError') return null;   // cancelled
+      // anything else (e.g. a page the browser won't allow it on): fall back to a download
+    }
+    if (handle) {
+      const w = await handle.createWritable();
+      await w.write(content);
+      await w.close();
+      return handle.name;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = suggestedName;
+  a.click();
+  return suggestedName;
+}
+
+async function saveProject() {
   const computeSettings = {};
   for (const id of COMPUTE_FIELDS) computeSettings[id] = document.getElementById(id).value;
   const project = { rotation, calY, cal, lines, gridData, altConfigs, curveSections, computeSettings };
-  const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
   const baseName = imgName ? imgName.replace(/\.[^.]+$/, '') : 'digitizer_project';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = baseName + '.json';
-  a.click();
+  try {
+    const name = await saveFile(baseName + '.json', JSON.stringify(project, null, 2), 'application/json', '.json', 'Digitizer project');
+    setInfo(name ? `Project saved as ${name}` : 'Save cancelled.');
+  } catch (e) { setInfo('Save failed: ' + e.message); }
 }
 
 function loadProject(e) {

@@ -335,7 +335,7 @@ function getDistanceColumnName() {
   }
 }
 
-function exportCSV() {
+async function exportCSV() {
   if (gridData.length === 0) { setInfo('Compute the grid first.'); return; }
 
   const chartType = document.getElementById('chart-type').value;
@@ -378,13 +378,13 @@ function exportCSV() {
     csv = header + '\n' + rows.join('\n');
   }
 
-  const blob = new Blob([csv], { type: 'text/csv' });
   const baseName = imgName ? imgName.replace(/\.[^.]+$/, '') : chartType + '_performance';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${baseName}_${chartType}.csv`;
-  a.click();
-  let msg = `Exported as ${a.download}`;
+  let name;
+  try {
+    name = await saveFile(`${baseName}_${chartType}.csv`, csv, 'text/csv', '.csv', 'Performance CSV');   // project.js
+  } catch (e) { setInfo('Export failed: ' + e.message); return; }
+  if (!name) { setInfo('Export cancelled.'); return; }
+  let msg = `Exported as ${name}`;
   if (wf) {
     msg += ` | Avg wind: HW ${wf.headwindPctPerKt}%/kt, TW ${wf.tailwindPctPerKt}%/kt`;
   }
